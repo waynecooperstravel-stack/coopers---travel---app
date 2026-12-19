@@ -4,102 +4,183 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#061a36">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Cooper's Travel">
-  <meta name="description" content="Cooper's Travel Barnsley - Driven by Wayne">
-  <title>Cooper's Travel | Driven by Wayne</title>
+  <meta name="apple-mobile-web-app-title" content="Coopers Travel">
+  <meta name="description" content="Coopers Travel Barnsley - Driven by Wayne. Premium 1-8 passenger minibus hire for airport, cruise, coastal and local journeys.">
+  <title>Coopers Travel | Driven by Wayne</title>
 
   <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
       min-height: 100%;
       background: #061a36;
-      font-family: Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #ffffff;
     }
 
     body {
       display: flex;
       justify-content: center;
-      align-items: flex-start;
       min-height: 100vh;
-      padding: 0;
     }
 
     .app {
-      position: relative;
       width: 100%;
       max-width: 700px;
       margin: 0 auto;
+      background: linear-gradient(180deg, #0a2450 0%, #061a36 55%, #04101f 100%);
+      padding: 22px 18px 10px;
       overflow: hidden;
-      background: #061a36;
     }
 
-    .poster {
+    header { text-align: center; }
+
+    .brand {
+      margin: 0;
+      font-size: 2.35rem;
+      line-height: 1.05;
+      letter-spacing: 1px;
+      font-weight: 800;
+      background: linear-gradient(180deg, #ffe9a8 0%, #e9c766 55%, #b98a1e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #e9c766;
+    }
+
+    .tagline {
+      margin: 6px 0 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      color: #f3d98b;
+    }
+
+    .hero {
       display: block;
-      width: 100%;
+      width: calc(100% + 36px);
+      margin: 16px -18px 4px;
       height: auto;
     }
 
-    .hotspot {
-      position: absolute;
-      display: block;
-      border-radius: 18px;
+    .intro {
+      text-align: center;
+      margin: 10px 4px 18px;
+      font-size: 1rem;
+      line-height: 1.45;
+      color: #dbe6f7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 64px;
+      padding: 12px 10px;
+      border: 2px solid #e9c766;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #123a7d 0%, #0a2450 100%);
+      color: #ffffff;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.25;
       text-decoration: none;
       -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
     }
 
-    .hotspot:focus-visible {
-      outline: 4px solid white;
-      outline-offset: -5px;
+    .btn:active { transform: scale(0.98); }
+
+    .btn:focus-visible {
+      outline: 3px solid #ffffff;
+      outline-offset: 2px;
     }
 
-    /* Book Your Journey */
-    .book {
-      left: 3.5%;
-      top: 44.7%;
-      width: 45.8%;
-      height: 8.7%;
+    .btn small {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #cfe0f7;
+      margin-top: 3px;
     }
 
-    /* Call Wayne */
-    .call {
-      left: 50.8%;
-      top: 44.7%;
-      width: 45.7%;
-      height: 8.7%;
+    .btn.gold {
+      background: linear-gradient(180deg, #ffe9a8 0%, #e9c766 60%, #c79b27 100%);
+      color: #061a36;
+      border-color: #ffe9a8;
     }
 
-    /* WhatsApp Wayne */
-    .whatsapp {
-      left: 3.5%;
-      top: 54.5%;
-      width: 45.8%;
-      height: 8.3%;
+    .btn.gold small { color: #33415e; }
+
+    .btn.wide { grid-column: 1 / -1; }
+
+    .services {
+      margin: 24px 0 4px;
+      border: 2px solid #e9c766;
+      border-radius: 16px;
+      padding: 14px 10px 12px;
+      text-align: center;
     }
 
-    /* Visit Our Website */
-    .website {
-      left: 50.8%;
-      top: 54.5%;
-      width: 45.7%;
-      height: 8.3%;
+    .services h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: #f3d98b;
+      letter-spacing: 0.5px;
+    }
+
+    .services p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #dbe6f7;
+    }
+
+    .strap {
+      text-align: center;
+      font-style: italic;
+      margin: 18px 4px 4px;
+      color: #ffffff;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 10px;
+      padding-bottom: 14px;
+      font-size: 0.92rem;
+      color: #cfe0f7;
+    }
+
+    footer .sep { margin: 0 8px; color: #e9c766; }
+
+    /* Discreet driver access: a small, quiet link for Wayne only. */
+    .driver-access {
+      margin-top: 14px;
+      font-size: 0.78rem;
+    }
+
+    .driver-access a {
+      color: #5f7699;
+      text-decoration: none;
     }
 
     @media (min-width: 701px) {
-      body {
-        padding: 20px;
-      }
-
-      .app {
-        border-radius: 14px;
-        box-shadow: 0 12px 45px rgba(0,0,0,0.45);
-      }
+      body { padding: 20px; }
+      .app { border-radius: 14px; box-shadow: 0 12px 45px rgba(0,0,0,0.45); }
     }
   </style>
 </head>
@@ -108,43 +189,72 @@
 
   <main class="app">
 
+    <header>
+      <h1 class="brand">COOPERS TRAVEL</h1>
+      <p class="tagline">Driven by Wayne</p>
+    </header>
+
     <img
-      class="poster"
-      src="./a_polished_high_contrast_promotional_poster_in_t.png"
-      alt="Cooper's Travel premium app screen featuring Harold"
+      class="hero"
+      src="https://raw.githubusercontent.com/waynecooperstravel-stack/coopers---travel---app/main/a_polished_high_contrast_promotional_poster_in_t.png"
+      alt="Harold, the Coopers Travel minibus, at Manchester Airport Terminal 2"
     >
 
-    <a
-      class="hotspot book"
-      href="https://www.cooperstravelbarnsley.co.uk/contact-us"
-      aria-label="Book your journey"
-      title="Book your journey">
-    </a>
+    <p class="intro">
+      Premium 1&ndash;8 passenger minibus hire from Barnsley.
+      Send an enquiry and Wayne will come back to you to confirm &mdash;
+      nothing is booked until Wayne says so.
+    </p>
 
-    <a
-      class="hotspot call"
-      href="tel:07930565671"
-      aria-label="Call Wayne"
-      title="Call Wayne">
-    </a>
+    <nav class="grid" aria-label="Book and contact Coopers Travel">
 
-    <a
-      class="hotspot whatsapp"
-      href="https://wa.me/447930565671"
-      target="_blank"
-      rel="noopener"
-      aria-label="WhatsApp Wayne"
-      title="WhatsApp Wayne">
-    </a>
+      <a class="btn gold" href="https://www.cooperstravelbarnsley.co.uk/airport-transfer-prices">
+        <span>Airport Transfers<small>Get a quote &amp; book</small></span>
+      </a>
 
-    <a
-      class="hotspot website"
-      href="https://www.cooperstravelbarnsley.co.uk/"
-      target="_blank"
-      rel="noopener"
-      aria-label="Visit our website"
-      title="Visit our website">
-    </a>
+      <a class="btn gold" href="https://www.cooperstravelbarnsley.co.uk/ferry-cruise-ports">
+        <span>Ferry &amp; Cruise Ports<small>Get a quote &amp; book</small></span>
+      </a>
+
+      <a class="btn gold" href="https://www.cooperstravelbarnsley.co.uk/coastal-prices">
+        <span>Coastal Trips<small>Get a quote &amp; book</small></span>
+      </a>
+
+      <a class="btn gold" href="https://wa.me/447930565671?text=Hello%20Wayne%2C%20I%27d%20like%20to%20enquire%20about%20a%20local%20journey.%0A%0APick-up%3A%20%0ADestination%3A%20%0ADate%20and%20time%3A%20%0APassengers%3A%20">
+        <span>Local Journey<small>Enquire on WhatsApp</small></span>
+      </a>
+
+      <a class="btn" href="https://www.cooperstravelbarnsley.co.uk/live-journey-tracking">
+        <span>Track My Driver<small>Follow Wayne live on the day</small></span>
+      </a>
+
+      <a class="btn" href="https://www.cooperstravelbarnsley.co.uk/">
+        <span>Visit Our Website<small>Prices, reviews &amp; more</small></span>
+      </a>
+
+      <a class="btn" href="tel:+447930565671">
+        <span>Call Wayne<small>07930 565 671</small></span>
+      </a>
+
+      <a class="btn" href="https://wa.me/447930565671" target="_blank" rel="noopener">
+        <span>WhatsApp Wayne<small>Message any time</small></span>
+      </a>
+
+    </nav>
+
+    <section class="services">
+      <h2>Our Services</h2>
+      <p>Airport Transfers &middot; Ferry &amp; Cruise Ports &middot; Coastal Journeys &middot; Sporting Events &middot; Private Group Travel</p>
+    </section>
+
+    <p class="strap">Professional service. Personal touch. Every journey.</p>
+
+    <footer>
+      Barnsley <span class="sep">|</span> Established 2020
+      <div class="driver-access">
+        <a href="https://www.cooperstravelbarnsley.co.uk/driver-log-in">Driver log-in</a>
+      </div>
+    </footer>
 
   </main>
 

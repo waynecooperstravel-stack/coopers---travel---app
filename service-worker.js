@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coopers-travel-v8';
+const CACHE_NAME = 'coopers-travel-v9';
 
 const CORE_ASSETS = [
   './',

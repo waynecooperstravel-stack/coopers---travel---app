@@ -1,10 +1,10 @@
-const CACHE_NAME = 'coopers-travel-v3';
+const CACHE_NAME = 'coopers-travel-v4';
 
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './harold-hero.webp',
+  './harold-hero.jpg',
   './icon.svg',
   './icon-192.png',
   './icon-512.png',

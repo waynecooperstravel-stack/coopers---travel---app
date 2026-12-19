@@ -122,6 +122,63 @@
 
     .btn.wide { grid-column: 1 / -1; }
 
+    .local-form {
+      margin-top: 14px;
+      border: 2px solid #e9c766;
+      border-radius: 16px;
+      padding: 14px 12px 12px;
+      text-align: left;
+    }
+
+    .local-form h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      color: #f3d98b;
+      text-align: center;
+    }
+
+    .local-form .note {
+      margin: 0 0 10px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: #dbe6f7;
+    }
+
+    .local-form label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin: 10px 0 4px;
+      color: #ffffff;
+    }
+
+    .local-form input,
+    .local-form select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #9db6d9;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: #061a36;
+    }
+
+    .local-form .send {
+      display: block;
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px 10px;
+      border: 2px solid #ffe9a8;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ffe9a8 0%, #e9c766 60%, #c79b27 100%);
+      color: #061a36;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+
     .strap {
       text-align: center;
       font-style: italic;
@@ -187,8 +244,8 @@
         <span>Coastal Trips<small>Get a quote &amp; book</small></span>
       </a>
 
-      <a class="btn gold" href="https://wa.me/447930565671?text=Hello%20Wayne%2C%20I%27d%20like%20to%20enquire%20about%20a%20local%20journey.%0A%0APick-up%3A%20%0ADestination%3A%20%0ADate%20and%20time%3A%20%0APassengers%3A%20">
-        <span>Local Journey<small>Enquire on WhatsApp</small></span>
+      <a class="btn gold" href="#local-form">
+        <span>Local Journey<small>Quick enquiry form</small></span>
       </a>
 
       <a class="btn" href="https://www.cooperstravelbarnsley.co.uk/live-journey-tracking">
@@ -209,6 +266,46 @@
 
     </nav>
 
+    <section class="local-form" id="local-form">
+      <h2>Local Journey</h2>
+      <p class="note">Please fill in below, and I&rsquo;ll get back to you with availability &amp; a price.</p>
+
+      <label for="lf-name">Your name</label>
+      <input id="lf-name" type="text" autocomplete="name">
+
+      <label for="lf-pickup">Pick-up</label>
+      <input id="lf-pickup" type="text" autocomplete="street-address">
+
+      <label for="lf-dropoff">Drop-off</label>
+      <input id="lf-dropoff" type="text">
+
+      <label for="lf-date">Date</label>
+      <input id="lf-date" type="date">
+
+      <label for="lf-time">Time</label>
+      <input id="lf-time" type="time">
+
+      <label for="lf-passengers">Passengers</label>
+      <select id="lf-passengers">
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5</option>
+        <option>6</option>
+        <option>7</option>
+        <option>8</option>
+      </select>
+
+      <label for="lf-return">Return journey?</label>
+      <select id="lf-return">
+        <option>No, one way</option>
+        <option>Yes, I need a return too</option>
+      </select>
+
+      <a class="send" id="lf-send" href="https://wa.me/447930565671">Send to Wayne on WhatsApp</a>
+    </section>
+
     <p class="strap">Professional service. Personal touch. Every journey.</p>
 
     <footer>
@@ -219,6 +316,41 @@
     </footer>
 
   </main>
+
+  <script>
+    (function () {
+      var send = document.getElementById('lf-send');
+      if (!send) return;
+      function val(id) {
+        var el = document.getElementById(id);
+        return el ? el.value.trim() : '';
+      }
+      function build() {
+        var lines = ['Hello Wayne, I would like to enquire about a local journey.'];
+        var name = val('lf-name');
+        var pickup = val('lf-pickup');
+        var dropoff = val('lf-dropoff');
+        var date = val('lf-date');
+        var time = val('lf-time');
+        var pax = val('lf-passengers');
+        var ret = val('lf-return');
+        if (name) lines.push('Name: ' + name);
+        if (pickup) lines.push('Pick-up: ' + pickup);
+        if (dropoff) lines.push('Drop-off: ' + dropoff);
+        if (date) lines.push('Date: ' + date);
+        if (time) lines.push('Time: ' + time);
+        if (pax) lines.push('Passengers: ' + pax);
+        if (ret) lines.push('Return: ' + ret);
+        send.href = 'https://wa.me/447930565671?text=' + encodeURIComponent(lines.join('\n'));
+      }
+      ['lf-name','lf-pickup','lf-dropoff','lf-date','lf-time','lf-passengers','lf-return'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) { el.addEventListener('input', build); el.addEventListener('change', build); }
+      });
+      send.addEventListener('click', build);
+      build();
+    })();
+  </script>
 
   <script>
     if ('serviceWorker' in navigator) {

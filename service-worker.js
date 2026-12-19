@@ -4,7 +4,7 @@ const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  'https://raw.githubusercontent.com/waynecooperstravel-stack/coopers---travel---app/main/a_polished_high_contrast_promotional_poster_in_t.png',
+  './harold-hero.webp',
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
